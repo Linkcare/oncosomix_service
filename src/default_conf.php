@@ -10,7 +10,7 @@ $GLOBALS['WS_LINK'] = "https://oncosomix-api.linkcareapp.com/ServerWSDL.php";
 $GLOBALS['SERVICE_USER'] = 'oncosomix_service';
 $GLOBALS['SERVICE_PASSWORD'] = 'xxxxxx';
 
-$GLOBALS['ALIQUOTS_DB_URI'] = 'mysql://vampire_service:xxxxx@dbmysql.linkcareapp.com:/VAMPIRE_SERVICE';
+$GLOBALS['ALIQUOTS_DB_URI'] = 'mysql://oncosomix_service:xxxxx@dbmysql.linkcareapp.com:/ONCOSMIX_ALIQUOTS';
 $GLOBALS['LAB_TEAMS'] = ['IVO' => ['is_lab' => 1, 'is_clinical_site' => 1], 'LEITAT' => ['is_lab' => 1, 'is_clinical_site' => 0]];
 
 /**
