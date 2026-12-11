@@ -29,7 +29,7 @@ class ServiceFunctions {
         $IVOPatientsData = [];
         $bloodData = [];
 
-        $principalDataTaskCodes = ['ELEGIBILITY', 'BASAL_ASSESS', 'LUNG_CANCER', 'LDCT'];
+        $principalDataTaskCodes = ['ELEGIBILITY', 'BASAL_ASSESS', 'LUNG_CANCER', 'LDCT', 'FINAL_DIAG'];
         try {
             $expected_header = ['subject_id', 'centro', 'origen_sujeto', 'fecha_consentimiento', 'elegible', 'fecha_nacimiento', 'edad', 'sexo',
                     'genero', 'fumador_estado', 'paquetes_anyo', 'edad_inicio_tabaco', 'edad_cese_tabaco', 'años_desde_cese', 'exposicion_laboral',
@@ -91,19 +91,15 @@ class ServiceFunctions {
      * @param string[] $IVOData
      */
     static public function updatePatientData($patientRef, $personalData, $IVOData) {
-        static $subscriptionId = null;
-
         $api = LinkcareSoapAPI::getInstance();
-        if (!$subscriptionId) {
-            // Find the subscription ID of the ONCOIVD program
-            try {
-                $subscription = $api->subscription_get($GLOBALS['PROJECT_CODE'], $GLOBALS['TEAM_CODE']);
-            } catch (APIException $e) {
-                throw new ServiceException(ErrorCodes::DATA_MISSING, "Unable to find subscription for project " . $GLOBALS['PROJECT_CODE'] . ", Team" .
-                        $GLOBALS['TEAM_CODE'] . ". Please check the configuration of the service. Error: " . $e->getMessage());
-            }
-            $subscriptionId = $subscription->getId();
+        // Find the subscription ID of the ONCOIVD program
+        try {
+            $subscription = $api->subscription_get($GLOBALS['PROJECT_CODE'], $GLOBALS['TEAM_CODE']);
+        } catch (APIException $e) {
+            throw new ServiceException(ErrorCodes::DATA_MISSING, "Unable to find subscription for project " . $GLOBALS['PROJECT_CODE'] . ", Team" .
+                    $GLOBALS['TEAM_CODE'] . ". Please check the configuration of the service. Error: " . $e->getMessage());
         }
+        $subscriptionId = $subscription->getId();
 
         $patient = self::findPatient($patientRef);
         if (!$patient) {
@@ -629,7 +625,8 @@ class ServiceFunctions {
         $containsData = false;
         foreach ($formsList as $formCode => $formData) {
             foreach ($formData as $itemCode => $itemProperties) {
-                if (!isNullOrEmpty($itemProperties['value'])) {
+                $value = $itemProperties['value'];
+                if (!isNullOrEmpty($value) && $value != 'NOT_APPLICABLE') {
                     $containsData = true;
                     break;
                 }

@@ -28,6 +28,8 @@ $GLOBALS['LOG_DIR'] = null;
 /**
  * ** REQUIRED CONFIGURATION PARAMETERS ***
  */
+$GLOBALS['PROJECT_CODE'] = 'ONCOSOMIX';
+$GLOBALS['TEAM_CODE'] = 'LINKCARE';
 
 /* LOAD CUSTOMIZED CONFIGURATION */
 if (file_exists(__DIR__ . '/../conf/configuration.php')) {
@@ -53,9 +55,6 @@ require_once 'IVOMapping.php';
 require_once 'ShipmentFunctions/ShipmentFunctions.php';
 require_once 'SystemFunctions.php';
 require_once 'ServiceFunctions.php';
-
-$GLOBALS['PROJECT_CODE'] = 'ONCOSOMIX';
-$GLOBALS['TEAM_CODE'] = 'LINKCARE';
 
 date_default_timezone_set($GLOBALS['DEFAULT_TIMEZONE']);
 
